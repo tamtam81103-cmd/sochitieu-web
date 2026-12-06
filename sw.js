@@ -1,5 +1,5 @@
 // Cho phép mở Sổ Chi Tiêu khi không có mạng. Không bao giờ lưu dữ liệu cá nhân ở đây (chỉ file giao diện).
-const CACHE = 'sochitieu-v4'
+const CACHE = 'sochitieu-v5'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {
@@ -17,7 +17,8 @@ self.addEventListener('fetch', (e) => {
   if (isPage || isVault) {
     // Ưu tiên mạng (để luôn có bản mới), mất mạng thì dùng bản đã lưu
     e.respondWith(
-      fetch(req)
+      // no-store: không lấy bản cũ trong bộ nhớ đệm của trình duyệt (GitHub giữ tới 10 phút)
+      fetch(url.href, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone()
           caches.open(CACHE).then((c) => c.put(req, copy))
