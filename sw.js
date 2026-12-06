@@ -1,5 +1,5 @@
 // Cho phép mở Sổ Chi Tiêu khi không có mạng. Không bao giờ lưu dữ liệu cá nhân ở đây (chỉ file giao diện).
-const CACHE = 'sochitieu-v5'
+const CACHE = 'sochitieu-v6'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {
